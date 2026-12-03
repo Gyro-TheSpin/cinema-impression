@@ -370,7 +370,7 @@ let shown = 60;
 function filtered() {
   const q = $("#q").value.trim();
   const dc = sel.value;
-  return FILMS.filter(f => (!q || f.title.includes(q)) && (!dc || Math.floor(f.year / 10) * 10 === Number(dc)));
+  return FILMS.filter(f => DRAFTS[f.no] && (!q || f.title.includes(q)) && (!dc || Math.floor(f.year / 10) * 10 === Number(dc)));
 }
 function renderQueue() {
   const list = filtered();
